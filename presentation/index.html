@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pockami pour les directions : vos managers répètent l’entretien de demain</title>
+<meta name="description" content="Pockami prépare un entretien délicat en cinq minutes, joue le collaborateur, puis fait un retour de coach. Pour les managers de votre réseau, d’abord en pilote de trois mois.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15181C" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Pockami pour les directions : vos managers répètent l’entretien de demain">
+<meta property="og:description" content="Pockami prépare un entretien délicat en cinq minutes, joue le collaborateur, puis fait un retour de coach. Pour les managers de votre réseau, d’abord en pilote de trois mois.">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="preload" href="../fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/inter.css">
+<style>
+  :root{
+    --ground:#F6F4EF; --panel:#EFECE4; --surface:#FFFFFF; --ink:#1B1F24; --muted:#575C63;
+    --line:rgba(27,31,36,.12); --line-strong:rgba(27,31,36,.30); --edge:rgba(27,31,36,.6);
+    --indigo:#2B2F6B; --on-indigo:#F6F4EF; --on-indigo-strong:#FFFFFF; --on-indigo-muted:rgba(246,244,239,.78); --indigo-line:rgba(246,244,239,.28); --indigo-hover:rgba(246,244,239,.08);
+    --night:#1B1F24; --on-night:#EDEAE3; --on-night-muted:#B5B0A6; --night-line:rgba(237,234,227,.16);
+    --ocre:#C27C0E; --ocre-text:#8A5A08; --ocre-on-indigo:#E1A54A;
+    --action:#2B2F6B; --on-action:#FFFFFF; --action-hover:#22265A;
+    --mark:#2B2F6B;
+    --phone:#1B1F24; --phone-edge:rgba(27,31,36,0); --screen:#F6F4EF;
+    --lift:0 24px 48px -28px rgba(27,31,36,.5);
+    --r-sm:6px; --r-md:10px; --r-lg:14px; --r-xl:24px; --r-phone:40px;
+    --wrap:1160px; --gut:24px; --bleed:16px; --section:88px; --nav-h:64px; --phone-w:264px; --card-w:264px; --card-over:48px;
+    --ease:cubic-bezier(.16,1,.3,1);
+    --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (min-width:768px){ :root{--gut:40px; --bleed:24px; --section:128px;} }
+  @media (min-width:960px){ :root{--phone-w:280px;} }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ground:#15181C; --panel:#20242A; --surface:#2A2F36; --ink:#EDEAE3; --muted:#B5B0A6;
+      --line:rgba(237,234,227,.16); --line-strong:rgba(237,234,227,.34); --edge:rgba(237,234,227,.6);
+      --indigo:#262A5E; --night:#0E1114;
+      --ocre:#E1A54A; --ocre-text:#E1A54A;
+      --action:#E1A54A; --on-action:#1B1F24; --action-hover:#EAB565;
+      --mark:#EDEAE3;
+      --phone:#07090B; --phone-edge:rgba(237,234,227,.22);
+      --lift:0 24px 48px -28px rgba(0,0,0,.8);
+    }
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  [hidden]{display:none!important;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scrollbar-color:var(--muted) var(--ground);}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+  body{background:var(--ground);color:var(--ink);font-family:var(--font);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  ::selection{background:var(--indigo);color:var(--on-indigo);}
+  a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px;}
+  /* L'anneau de focus : à l'encre sur le papier, au crème sur l'indigo et la bande sombre. L'ocre
+     reste la voix du coach. */
+  :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:var(--r-sm);}
+  img{display:block;max-width:100%;height:auto;}
+  ul,ol{list-style:none;}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 max(var(--gut), env(safe-area-inset-left,0px));}
+  h1,h2,h3{font-weight:500;text-wrap:balance;}
+  h2{font-size:clamp(1.75rem, 1.2rem + 1.9vw, 2.75rem);line-height:1.1;letter-spacing:-.024em;}
+  p{text-wrap:pretty;}
+  /* Un titre en deux propositions : chacune sur ses lignes, la coupure tombe après la virgule. */
+  .prop{display:block;}
+  /* « Laisse-le » ne se coupe pas au trait d'union. */
+  .nb{white-space:nowrap;}
+  .sprite{position:absolute;width:0;height:0;overflow:hidden;}
+  /* Une ancre s'arrête au bord de la barre collante, jamais derrière, sans liseré de la section
+     d'avant : chaque section porte déjà son propre espace en tête. */
+  main section[id]{scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset-top,0px));}
+
+  /* Boutons : un seul plein visible à la fois, les autres au trait. Le trait d'une commande se
+     détache de son fond à 3:1 au moins (--edge sur le papier, le crème sur l'indigo). */
+  .btn,.btn-trait{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border-radius:var(--r-md);border:1px solid transparent;font:inherit;font-weight:500;font-size:1.0625rem;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .2s var(--ease), border-color .2s var(--ease), transform .12s var(--ease);}
+  .btn{background:var(--action);color:var(--on-action);}
+  .btn-trait{background:transparent;color:var(--ink);border-color:var(--edge);}
+  @media (hover:hover){
+    .btn:hover{background:var(--action-hover);}
+    .btn-trait:hover{border-color:currentColor;}
+  }
+  .btn:active,.btn-trait:active{transform:scale(.98);}
+
+  /* Barre collante */
+  .site-nav{position:sticky;top:0;z-index:20;background:var(--ground);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);}
+  .nav-in{display:flex;align-items:center;gap:16px;min-height:calc(var(--nav-h) - 1px);}
+  .logo{width:112px;flex:none;}
+  .nav-links,.nav-app{display:none;}
+  .nav-end{display:flex;align-items:center;gap:clamp(16px, 1.7vw, 24px);margin-left:auto;}
+  .site-nav picture{flex:none;}
+  .site-nav a{font-size:1rem;font-weight:500;white-space:nowrap;flex:none;}
+  .nav-links a,.nav-app{min-height:44px;align-items:center;text-decoration:none;}
+  .nav-links a{display:inline-flex;}
+  .nav-app{text-decoration:underline;text-decoration-color:var(--edge);}
+  @media (hover:hover){
+    .nav-links a:hover{text-decoration:underline;}
+    .nav-app:hover{text-decoration-color:currentColor;}
+  }
+  .site-nav .btn-trait{min-height:44px;padding:0 16px;color:var(--action);border-color:var(--action);}
+  @media (min-width:960px){
+    .nav-links{display:flex;gap:clamp(16px, 1.7vw, 28px);margin-left:clamp(16px, 2vw, 32px);}
+  }
+  /* « Essayer l'application » rejoint la barre quand elle a la place ; le haut de page le porte déjà. */
+  @media (min-width:1040px){ .nav-app{display:inline-flex;} }
+  @media (max-width:359px){
+    .logo{width:96px;}
+    .site-nav .btn-trait{padding:0 12px;font-size:.875rem;}
+  }
+
+  /* La voix du coach : la bulle ocre du logo */
+  .bulle{width:14px;height:14px;flex:none;color:var(--ocre);}
+  .voice{display:flex;align-items:center;gap:8px;font-size:.875rem;font-weight:500;color:var(--ocre-text);}
+  .tag{font-size:.875rem;color:var(--muted);}
+
+  /* Le téléphone, dessiné autour d'une capture de l'app */
+  .phone{position:relative;width:min(var(--phone-w), 100%);padding:8px;border-radius:var(--r-phone);background:var(--phone);box-shadow:0 0 0 1px var(--phone-edge), var(--lift);}
+  .phone::before,.phone::after{content:"";position:absolute;width:3px;background:var(--phone);}
+  .phone::before{left:-3px;top:17%;height:9%;border-radius:var(--r-sm) 0 0 var(--r-sm);}
+  .phone::after{right:-3px;top:24%;height:13%;border-radius:0 var(--r-sm) var(--r-sm) 0;}
+  .phone img{width:100%;border-radius:calc(var(--r-phone) - 8px);background:var(--screen);}
+
+  /* Haut de page : un panneau, le texte à gauche, l'app à droite */
+  .hero{padding:16px env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);}
+  .hero-panel{width:min(100% - 2 * (var(--gut) - var(--bleed)), var(--wrap) - 2 * (var(--gut) - var(--bleed)));margin-inline:auto;padding:32px var(--bleed) 40px;border-radius:var(--r-xl);background:var(--panel);display:grid;gap:40px;}
+  .hero-text{display:grid;gap:24px;justify-items:start;align-content:center;}
+  h1{font-size:clamp(2.25rem, .9rem + 3vw, 3.5rem);line-height:1.04;letter-spacing:-.032em;max-width:18ch;}
+  .lede{font-size:clamp(1.125rem, 1.05rem + .3vw, 1.25rem);line-height:1.55;color:var(--muted);max-width:32rem;}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;}
+  /* Le retour du coach, posé à cheval sur le bord du téléphone, là où il ne recouvre aucune réplique.
+     Écran étroit : sur son coin bas droit (le coin bas gauche et le bord du bas restent visibles),
+     par-dessus la rangée de saisie. Dès que la place existe : sur son bord droit, sous la dernière
+     réplique du manager. */
+  .hero-visual{display:flex;flex-direction:column;align-items:flex-start;}
+  .coach-card{position:relative;z-index:1;align-self:flex-end;width:min(var(--card-w), 100% - 56px);margin-top:-56px;padding:16px;display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg) var(--r-lg) var(--r-lg) var(--r-sm);box-shadow:var(--lift);font-size:1rem;line-height:1.45;}
+  .card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;white-space:nowrap;}
+  @media (max-width:519px){ .actions{display:grid;width:100%;} }
+  @media (min-width:528px){
+    /* 67,5 % : juste sous la dernière réplique du manager dans la capture. La carte dépasse alors du
+       bas du téléphone d'une quarantaine de pixels, que la marge du bas lui réserve. */
+    .hero-visual{display:block;position:relative;width:calc(var(--phone-w) + var(--card-w) - var(--card-over));margin:0 auto 40px;}
+    .coach-card{position:absolute;right:0;top:67.5%;width:var(--card-w);margin:0;}
+  }
+  @media (min-width:600px){ .hero-panel{padding-top:40px;padding-bottom:40px;} }
+  @media (min-width:960px){
+    .hero-panel{grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center;}
+    .hero-visual{margin-inline:0;}
+  }
+  /* Colonne de texte étroite : les deux actions s'empilent, à la même largeur. */
+  @media (min-width:960px) and (max-width:1119px){ .actions{display:inline-grid;} }
+
+  /* Trois repères, vérifiables dans l'app */
+  .reperes{display:grid;margin-top:32px;}
+  .reperes li{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line);}
+  .reperes li:last-child{border-bottom:1px solid var(--line);}
+  .reperes b{font-size:2.75rem;font-weight:500;line-height:1;letter-spacing:-.03em;color:var(--mark);font-variant-numeric:tabular-nums;}
+  .reperes span{line-height:1.4;max-width:24ch;}
+  @media (min-width:768px){
+    .reperes{grid-template-columns:repeat(3,1fr);column-gap:40px;margin-top:48px;}
+    .reperes li,.reperes li:last-child{grid-template-columns:auto 1fr;gap:20px;padding:24px 0 0;border-bottom:0;}
+    .reperes b{font-size:3.5rem;}
+  }
+
+  /* Le produit : une répétition en cours */
+  .scene,.ask{background:var(--indigo);color:var(--on-indigo);}
+  .scene :focus-visible,.ask :focus-visible{outline-color:var(--on-indigo);}
+  .trust :focus-visible{outline-color:var(--on-night);}
+  .scene{margin-top:var(--section);}
+  .scene .wrap{padding-top:clamp(56px, 8vw, 96px);padding-bottom:clamp(40px, 6vw, 64px);}
+  .scene h2{max-width:24ch;margin-bottom:clamp(32px, 5vw, 56px);}
+  .scene-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;font-size:.875rem;color:var(--on-indigo-muted);padding-bottom:16px;border-bottom:1px solid var(--indigo-line);}
+  .scene-head b{font-weight:500;color:var(--on-indigo);}
+  .step-count{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .script{margin-top:24px;}
+  .step{display:grid;gap:16px;}
+  .step + .step{margin-top:32px;}
+  .js .step + .step{margin-top:0;}
+  .line{max-width:44rem;}
+  .who{display:block;font-size:.875rem;color:var(--on-indigo-muted);margin-bottom:8px;}
+  .said{font-size:clamp(1.25rem, 1rem + .9vw, 1.625rem);line-height:1.35;letter-spacing:-.012em;display:inline-block;padding:16px 20px;}
+  .line.them .said{background:var(--on-indigo);color:var(--indigo);border-radius:var(--r-lg) var(--r-lg) var(--r-lg) var(--r-sm);}
+  /* Le manager parle en retrait ; « Réplique suivante » attend sous sa réplique, au même retrait. */
+  .scene{--retrait:clamp(24px, 12vw, 200px);}
+  .line.me,.next{margin-left:var(--retrait);}
+  /* Au retour du coach, plus de réplique du manager au-dessus : le bouton revient au bord du texte. */
+  .next.au-bord{margin-left:0;}
+  .line.me .said{border:1px solid var(--indigo-line);border-radius:var(--r-lg) var(--r-lg) var(--r-sm) var(--r-lg);}
+  /* Le retour du coach : son étiquette tient à son texte, comme celle de qui parle tient à sa réplique. */
+  .coach{max-width:46rem;}
+  .step.coach{gap:0;}
+  .coach .voice{color:var(--ocre-on-indigo);margin-bottom:8px;}
+  .coach .bulle{color:inherit;}
+  .coach p:not(.voice){font-size:clamp(1.125rem, 1rem + .6vw, 1.375rem);line-height:1.5;}
+  .coach p:not(.voice) + p{margin-top:16px;}
+  .scene-foot{display:grid;gap:24px;justify-items:start;margin-top:24px;}
+  .note{font-size:.875rem;color:var(--on-indigo-muted);max-width:34rem;}
+  .next{min-height:48px;padding:0 20px;border-radius:var(--r-md);border:1px solid var(--on-indigo);background:transparent;color:var(--on-indigo);font:inherit;font-size:1rem;font-weight:500;cursor:pointer;transition:background-color .2s var(--ease), transform .12s var(--ease);}
+  @media (hover:hover){ .next:hover,.ask .btn-trait:hover{background:var(--indigo-hover);} }
+  .next:active{transform:scale(.98);}
+  .js .step{opacity:1;transform:none;transition:opacity .45s var(--ease), transform .45s var(--ease);}
+  .js .step.enter{opacity:0;transform:translateY(8px);}
+  @media (prefers-reduced-motion: reduce){ .js .step{transition:none;} }
+  @media (max-width:599px){
+    .script{margin-top:16px;}
+    .step{gap:12px;}
+    .said{font-size:1.125rem;padding:12px 16px;}
+    .scene{--retrait:16px;}
+    .scene-foot{margin-top:16px;}
+  }
+
+  /* Préparer, répéter, tenir : la capture d'un côté, le texte de l'autre */
+  .feature{padding-top:var(--section);}
+  .feature-in{display:grid;gap:32px;}
+  .feature-head{display:grid;gap:16px;}
+  .feature h2{max-width:19ch;}
+  .feature-head p{color:var(--muted);max-width:34rem;}
+  .feature-fig{display:grid;justify-items:center;gap:16px;padding:32px 16px 20px;border-radius:var(--r-xl);background:var(--panel);}
+  @media (min-width:600px){ .feature-fig{--phone-w:340px;} }
+  .feature-fig figcaption{font-size:.875rem;color:var(--muted);text-align:center;text-wrap:balance;}
+  @media (min-width:960px){
+    .feature-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"fig ." "fig head" "fig list" "fig .";grid-template-rows:1fr auto auto 1fr;column-gap:72px;}
+    .feature.flip .feature-in{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-areas:". fig" "head fig" "list fig" ". fig";}
+    .feature-fig{grid-area:fig;padding:48px 16px 24px;}
+    .feature-head{grid-area:head;}
+    .feature-list{grid-area:list;}
+  }
+
+  /* Listes dépliantes : les fonctions de l'app, puis les questions */
+  .fold{border-top:1px solid var(--line);}
+  .fold:last-child{border-bottom:1px solid var(--line);}
+  .fold summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 0;font-weight:500;line-height:1.3;text-wrap:balance;cursor:pointer;list-style:none;}
+  .fold summary::-webkit-details-marker{display:none;}
+  .chev{width:20px;height:20px;flex:none;color:var(--muted);transition:transform .25s var(--ease);}
+  .fold[open] .chev{transform:rotate(180deg);}
+  @media (hover:hover){ .fold summary:hover .chev{color:var(--ink);} }
+  @media (prefers-reduced-motion: reduce){ .chev,.btn,.btn-trait,.next{transition:none;} }
+  .fold-body{display:grid;gap:8px;padding:0 36px 20px 0;color:var(--muted);max-width:38rem;}
+  .app-dit{font-size:.875rem;text-wrap:balance;}
+  .app-dit q{quotes:none;color:var(--ink);}
+
+  /* Confidentialité */
+  .trust{margin-top:var(--section);background:var(--night);color:var(--on-night);}
+  .trust .wrap{display:grid;gap:48px;padding-top:clamp(64px, 9vw, 112px);padding-bottom:clamp(64px, 9vw, 112px);}
+  .trust-head{display:grid;gap:16px;}
+  .statement{font-size:clamp(2rem, 1.3rem + 2.6vw, 3.25rem);line-height:1.08;letter-spacing:-.028em;max-width:22ch;}
+  .trust-head p{color:var(--on-night-muted);max-width:34rem;}
+  @media (min-width:960px){
+    .trust-head{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:72px;align-items:end;}
+    .trust-head p{padding-bottom:8px;}
+  }
+  .two{display:grid;gap:40px;padding-top:32px;border-top:1px solid var(--night-line);}
+  @media (min-width:860px){ .two{grid-template-columns:1fr 1fr;gap:64px;} }
+  .two h3{font-size:1.25rem;letter-spacing:-.01em;margin-bottom:16px;}
+  .list{display:grid;gap:12px;}
+  .list li{position:relative;padding-left:24px;color:var(--on-night-muted);}
+  .list li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:8px;border-radius:50%;background:var(--on-night-muted);}
+  .list b{font-weight:500;color:var(--on-night);}
+
+  /* Le pilote, en quatre étapes */
+  .pilot{padding-top:var(--section);}
+  .pilot-head{display:grid;gap:16px;margin-bottom:48px;}
+  .pilot-head h2{max-width:20ch;}
+  .pilot-head p{color:var(--muted);max-width:34rem;}
+  .steps{display:grid;border-left:1px solid var(--line-strong);}
+  .steps li{position:relative;display:grid;gap:8px;align-content:start;padding:0 0 32px 24px;}
+  .steps li:last-child{padding-bottom:0;}
+  .steps li::before{content:"";position:absolute;left:-5px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--mark);}
+  .num{font-size:.875rem;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .steps h3{font-size:1.25rem;line-height:1.25;letter-spacing:-.012em;}
+  .steps p{color:var(--muted);}
+  @media (min-width:960px){
+    .steps{grid-template-columns:repeat(4,1fr);border-left:0;border-top:1px solid var(--line-strong);}
+    .steps li,.steps li:last-child{padding:28px 32px 0 0;}
+    .steps li::before{left:0;top:-5px;}
+  }
+
+  /* Installer sur téléphone professionnel : QR code et procédure */
+  .install{padding-top:var(--section);}
+  .install-head{display:grid;gap:16px;margin-bottom:40px;}
+  .install-head h2{max-width:22ch;}
+  .install-head p{color:var(--muted);max-width:38rem;}
+  .install-grid{display:grid;gap:32px;align-items:start;}
+  @media (min-width:960px){ .install-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;} }
+  .install-qr{display:grid;justify-items:center;gap:16px;padding:32px 24px;border-radius:var(--r-xl);background:var(--panel);text-align:center;}
+  .qr-sheet{width:min(248px, 100%);padding:16px;border-radius:var(--r-lg);background:#FFFFFF;color:#1B1F24;border:1px solid rgba(27,31,36,.12);}
+  .qr-box svg{display:block;width:100%;height:auto;}
+  .qr-noscript{font-size:.875rem;line-height:1.5;color:#1B1F24;}
+  .qr-url{font-size:.875rem;color:var(--muted);overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;max-width:100%;}
+  .qr-local{font-size:.875rem;color:var(--muted);max-width:30ch;}
+  .qr-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%;}
+  .qr-actions .btn-trait{min-height:44px;padding:8px 16px;font-size:1rem;}
+  .qr-etat{min-height:1.5em;font-size:.875rem;color:var(--ink);text-wrap:balance;}
+  .install-proc{display:grid;gap:32px;}
+  .proc-steps{display:grid;gap:20px;}
+  .proc-steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 16px;padding-top:20px;border-top:1px solid var(--line);}
+  .proc-steps li:first-child{padding-top:0;border-top:0;}
+  .proc-steps .num{grid-row:1 / span 2;padding-top:3px;}
+  .proc-steps h3{font-size:1.125rem;line-height:1.25;letter-spacing:-.01em;}
+  .proc-steps p{color:var(--muted);max-width:38rem;}
+  .proc-list{display:grid;gap:8px;list-style:decimal;padding-left:20px;}
+  .proc-list li{padding-left:4px;}
+
+  /* Questions fréquentes */
+  .faq{padding-top:var(--section);padding-bottom:var(--section);}
+  .faq-in{display:grid;gap:32px;}
+  .faq-head{display:grid;gap:16px;align-content:start;}
+  .faq-head p{color:var(--muted);}
+  .faq .fold summary{min-height:64px;font-size:1.125rem;}
+  @media (min-width:960px){ .faq-in{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px;} }
+
+  /* Demander un pilote */
+  .ask .wrap{display:grid;gap:40px;padding-top:clamp(64px, 9vw, 112px);padding-bottom:clamp(64px, 9vw, 112px);}
+  .ask-main{display:grid;gap:20px;justify-items:start;}
+  .ask-main p{font-size:clamp(1.125rem, 1.05rem + .3vw, 1.25rem);line-height:1.55;color:var(--on-indigo-muted);max-width:34rem;}
+  .ask .btn{margin-top:12px;background:var(--on-indigo);color:var(--indigo);}
+  @media (hover:hover){ .ask .btn:hover{background:var(--on-indigo-strong);} }
+  @media (max-width:519px){ .ask .btn{width:100%;} }
+  .ask-alt{display:grid;gap:12px;justify-items:start;padding-top:24px;border-top:1px solid var(--indigo-line);}
+  .ask-alt p{font-size:1rem;color:var(--on-indigo-muted);max-width:26rem;}
+  .ask-alt .adresse{font-size:clamp(1.125rem, 1rem + .6vw, 1.375rem);letter-spacing:-.01em;color:var(--on-indigo);overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;}
+  .ask .btn-trait{min-height:44px;padding:0 16px;font-size:1rem;color:var(--on-indigo);border-color:var(--on-indigo-muted);}
+  .ask-alt .copie-etat{min-height:1.5em;color:var(--on-indigo);text-wrap:balance;}
+  @media (min-width:960px){
+    .ask .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:end;}
+    .ask-alt{padding:4px 0 4px 40px;border-top:0;border-left:1px solid var(--indigo-line);}
+  }
+
+  /* Pied de page */
+  .site-foot{padding-top:64px;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px));}
+  .foot-in{display:grid;gap:32px;}
+  .foot-brand{display:grid;gap:12px;align-content:start;}
+  .foot-brand p{color:var(--muted);}
+  .foot-nav{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .foot-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:1rem;text-decoration:none;}
+  @media (hover:hover){ .foot-nav a:hover{text-decoration:underline;} }
+  @media (min-width:768px){ .foot-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;} }
+  .legal{display:grid;gap:4px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted);}
+  .legal b{font-weight:500;color:var(--ink);}
+
+  /* Apparition au défilement : rien n'est caché sans script, sans observateur, mouvement réduit ou à l'impression. */
+  .js-reveal .reveal{transition:opacity .7s var(--ease), transform .7s var(--ease);}
+  .js-reveal .reveal:not(.vu){opacity:0;transform:translateY(16px);}
+  @media (prefers-reduced-motion: reduce){ .js-reveal .reveal:not(.vu){opacity:1;transform:none;} }
+  @media print{
+    .site-nav{position:static;}
+    .js-reveal .reveal:not(.vu){opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-bulle" viewBox="0 0 14 14"><path d="M7 1a6 6 0 0 1 0 12H1.5V7A6 6 0 0 1 7 1Z" fill="currentColor"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+
+<header class="site-nav">
+  <div class="wrap nav-in">
+    <picture>
+      <source srcset="logo-sombre.svg" media="(prefers-color-scheme: dark)">
+      <img class="logo" src="logo.svg" alt="Pockami" width="124" height="32">
+    </picture>
+    <nav class="nav-links" aria-label="Sections de la page">
+      <a href="#produit">Le produit</a>
+      <a href="#confidentialite">Confidentialité</a>
+      <a href="#pilote">Le pilote</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <div class="nav-end">
+      <a class="nav-app" href="../">Essayer l’application</a>
+      <a class="btn-trait" href="#demander">Demander un pilote</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="titre">
+    <div class="hero-panel">
+      <div class="hero-text">
+        <h1 id="titre"><span class="prop">La veille d’un entretien difficile,</span> <span class="prop">vos&nbsp;managers le répètent</span></h1>
+        <p class="lede">Pockami prépare l’entretien en cinq minutes, joue le collaborateur, puis fait un retour de coach. Sur le téléphone du manager, au moment où il en a besoin.</p>
+        <div class="actions">
+          <a class="btn" href="#demander">Demander un pilote</a>
+          <a class="btn-trait" href="../">Essayer l’application</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="phone">
+          <img src="captures/repetition.webp" width="390" height="844" decoding="async" fetchpriority="high" alt="Écran de Pockami pendant une mise en situation de recadrage. L’app annonce&nbsp;: «&#8239;C’est parti. À partir de maintenant, je suis ton collaborateur.&#8239;» Le manager ouvre l’entretien&nbsp;: «&#8239;J’aimerais qu’on parle des délais sur tes trois derniers dossiers.&#8239;» Le collaborateur, joué par l’IA, répond&nbsp;: «&#8239;Je ne vois pas où est le problème. Le dossier est parti, même avec deux jours de retard.&#8239;» Le manager reprend&nbsp;: «&#8239;Il est parti, c’est vrai. Je veux parler des deux jours&nbsp;: c’est la troisième fois ce trimestre, et le client l’a remarqué.&#8239;» Le collaborateur&nbsp;: «&#8239;Tout le monde est débordé en ce moment, pas seulement moi.&#8239;» En bas, le bouton «&#8239;Terminer et voir mon retour&#8239;».">
+        </div>
+        <div class="coach-card" role="group" aria-label="Exemple de retour du coach">
+          <div class="card-head">
+            <p class="voice"><svg class="bulle" aria-hidden="true"><use href="#i-bulle"/></svg>Le retour du coach</p>
+            <span class="tag">Exemple</span>
+          </div>
+          <p>Tu es resté sur les faits&nbsp;: trois retards, un client qui l’a remarqué.</p>
+          <p>À travailler&nbsp;: ta règle arrive vite. <span class="nb">Laisse-le</span> proposer une solution avant de donner la tienne.</p>
+        </div>
+      </div>
+    </div>
+
+    <ul class="wrap reperes reveal">
+      <li><b>3</b><span>questions pour préparer un entretien</span></li>
+      <li><b>20</b><span>fiches pratiques à télécharger</span></li>
+      <li><b>0</b><span>conversation lue par l’entreprise</span></li>
+    </ul>
+  </section>
+
+  <section class="scene" id="produit" aria-labelledby="produit-titre">
+    <div class="wrap">
+      <h2 id="produit-titre"><span class="prop">Pockami joue le collaborateur,</span> <span class="prop">le&nbsp;manager s’entraîne</span></h2>
+      <div class="scene-head">
+        <b>Exemple de répétition</b>
+        <span class="step-count" id="stepCount" aria-hidden="true"></span>
+      </div>
+
+      <div class="script" id="script" aria-live="polite">
+        <div class="step" data-label="Échange 1 sur 3">
+          <p class="line them"><span class="who">Le collaborateur, joué par Pockami</span><span class="said">«&#8239;Je ne vois pas où est le problème. Le dossier est parti, même avec deux jours de retard.&#8239;»</span></p>
+          <p class="line me"><span class="who">Le manager</span><span class="said">«&#8239;Il est parti, c’est vrai. Je veux parler des deux jours&nbsp;: c’est la troisième fois ce trimestre, et le client l’a remarqué.&#8239;»</span></p>
+        </div>
+        <div class="step" data-label="Échange 2 sur 3">
+          <p class="line them"><span class="who">Le collaborateur, joué par Pockami</span><span class="said">«&#8239;Tout le monde est débordé en ce moment, pas seulement moi.&#8239;»</span></p>
+          <p class="line me"><span class="who">Le manager</span><span class="said">«&#8239;Je l’entends. Qu’est-ce qui t’a bloqué sur ces trois dossiers&#8239;?&#8239;»</span></p>
+        </div>
+        <div class="step" data-label="Échange 3 sur 3">
+          <p class="line them"><span class="who">Le collaborateur, joué par Pockami</span><span class="said">«&#8239;Les pièces arrivent tard, et je n’ose pas relancer le client.&#8239;»</span></p>
+          <p class="line me"><span class="who">Le manager</span><span class="said">«&#8239;Alors fixons une règle&nbsp;: tu me préviens dès qu’un délai glisse, et on relance ensemble. On en reparle vendredi&#8239;?&#8239;»</span></p>
+        </div>
+        <div class="step coach" data-label="Fin de la répétition">
+          <p class="voice"><svg class="bulle" aria-hidden="true"><use href="#i-bulle"/></svg>Le retour du coach</p>
+          <p>Tu es resté sur les faits&nbsp;: trois retards, un client qui l’a remarqué. Bon réflexe de demander ce qui bloque plutôt que de discuter le «&#8239;tout le monde est débordé&#8239;».</p>
+          <p>À travailler&nbsp;: ta règle arrive vite. <span class="nb">Laisse-le</span> proposer une solution avant de donner la tienne.</p>
+        </div>
+      </div>
+
+      <div class="scene-foot">
+        <button type="button" class="next" id="next" aria-controls="script" hidden>Réplique suivante</button>
+        <p class="note">Exemple écrit pour cette page. Dans Pockami, le manager décrit son collaborateur, et l’IA le joue.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature" id="preparer" aria-labelledby="preparer-titre">
+    <div class="wrap feature-in">
+      <div class="feature-head reveal">
+        <h2 id="preparer-titre">Le soir, cinq&nbsp;minutes pour préparer</h2>
+        <p>Trois questions, puis une préparation courte&nbsp;: comment ouvrir, les deux points à tenir, quoi dire si ça se tend, comment conclure. Le manager arrive à l’entretien avec ses mots à lui, pas avec une fiche générique.</p>
+      </div>
+      <figure class="feature-fig reveal">
+        <div class="phone">
+          <img src="captures/prepa.webp" width="390" height="844" loading="lazy" decoding="async" alt="Écran de Pockami à la fin d’une prépa express. Les questions 2 et 3, «&#8239;Quel résultat veux-tu obtenir&#8239;?&#8239;» et «&#8239;Qu’est-ce que tu crains le plus&#8239;?&#8239;», avec les réponses du manager. Puis la préparation&nbsp;: pour ouvrir, les deux points à tenir, si ça se tend, pour conclure, et le bouton «&#8239;Répéter cette scène&#8239;».">
+        </div>
+        <figcaption>Exemple&nbsp;: la préparation, telle que l’app l’affiche</figcaption>
+      </figure>
+      <div class="feature-list reveal">
+        <details class="fold" name="preparer" open>
+          <summary>Prépa express<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="fold-body">
+            <p>Avec qui et à quel sujet, le résultat attendu, ce que le manager craint le plus. La préparation qui en sort peut se répéter aussitôt, en mise en situation.</p>
+            <p class="app-dit">Sur l’accueil de l’app&nbsp;: <q>«&#8239;Un entretien imminent&nbsp;: 5 minutes&#8239;»</q></p>
+          </div>
+        </details>
+        <details class="fold" name="preparer">
+          <summary>Fiches pratiques<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="fold-body">
+            <p>Vingt fiches à télécharger, issues de la pratique d’un coach de managers. Parmi elles, la méthode DESC, pour aborder une situation difficile avec assertivité, clarté et respect.</p>
+          </div>
+        </details>
+        <details class="fold" name="preparer">
+          <summary>À lire<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="fold-body">
+            <p>Une douzaine d’articles choisis et résumés, à parcourir par thème.</p>
+            <p class="app-dit">Sur l’accueil de l’app&nbsp;: <q>«&#8239;Articles choisis, par thème&#8239;»</q></p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature flip" id="repeter" aria-labelledby="repeter-titre">
+    <div class="wrap feature-in">
+      <div class="feature-head reveal">
+        <h2 id="repeter-titre"><span class="prop">Il répète l’entretien,</span> <span class="prop">puis reçoit un retour franc et précis</span></h2>
+        <p>Le manager décrit son collaborateur, Pockami le joue. À la fin, le retour de coach s’appuie sur les répliques&nbsp;: ce qui a marché, ce qui reste à travailler.</p>
+      </div>
+      <figure class="feature-fig reveal">
+        <div class="phone">
+          <img src="captures/retour.webp" width="390" height="844" loading="lazy" decoding="async" alt="Écran de Pockami à la fin de la mise en situation. Le manager demande «&#8239;Qu’est-ce qui t’a bloqué sur ces trois dossiers&#8239;?&#8239;», le collaborateur répond, le manager fixe une règle, le collaborateur accepte. Dessous, le retour du coach&nbsp;: «&#8239;Tu es resté sur les faits&nbsp;: trois retards, un client qui l’a remarqué. Bon réflexe de demander ce qui bloque plutôt que de discuter le “tout le monde est débordé”. À travailler&nbsp;: ta règle arrive vite. Laisse-le proposer une solution avant de donner la tienne.&#8239;» Puis le bouton «&#8239;Rejouer la scène&#8239;».">
+        </div>
+        <figcaption>Exemple&nbsp;: le retour du coach, à la fin d’une mise en situation</figcaption>
+      </figure>
+      <div class="feature-list reveal">
+        <details class="fold" name="repeter" open>
+          <summary>Mise en situation<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="fold-body">
+            <p>Recadrage, feedback difficile, refus d’une demande, annonce d’un changement, conflit entre collaborateurs&nbsp;: le manager choisit la scène, puis ouvre l’entretien comme il le ferait en vrai.</p>
+            <p class="app-dit">Sur l’accueil de l’app&nbsp;: <q>«&#8239;Répéter un entretien difficile&#8239;»</q></p>
+          </div>
+        </details>
+        <details class="fold" name="repeter">
+          <summary>Le retour du coach<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="fold-body">
+            <p>Quand il le décide, le manager termine la scène et lit son retour, écrit à partir de ses propres répliques. Il peut ensuite rejouer la scène.</p>
+          </div>
+        </details>
+        <details class="fold" name="repeter">
+          <summary>Parler d’une situation<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="fold-body">
+            <p>Pour ce qui n’est pas encore un entretien&nbsp;: le manager raconte une situation d’équipe, et Pockami l’aide à la démêler.</p>
+            <p class="app-dit">Sur l’accueil de l’app&nbsp;: <q>«&#8239;Raconte-la comme elle vient, on la démêle ensemble&#8239;»</q></p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature" id="tenir" aria-labelledby="tenir-titre">
+    <div class="wrap feature-in">
+      <div class="feature-head reveal">
+        <h2 id="tenir-titre"><span class="prop">Après l’entretien,</span> <span class="prop">il&nbsp;tient ce qu’il a décidé</span></h2>
+        <p>Ce que le manager s’engage à faire devient une carte, par exemple «&#8239;faire le point sur les délais avec lui, d’ici vendredi&#8239;». À sa visite suivante, Pockami lui demande où il en est.</p>
+      </div>
+      <figure class="feature-fig reveal">
+        <div class="phone">
+          <img src="captures/engagements.webp" width="390" height="844" loading="lazy" decoding="async" alt="Écran de Pockami. Dans la discussion, la carte «&#8239;Engagement noté&#8239;»&nbsp;: «&#8239;Faire le point sur les délais avec lui, d’ici vendredi&#8239;». Dessous, la liste «&#8239;Tes engagements&#8239;», où le même engagement est en cours.">
+        </div>
+        <figcaption>Exemple&nbsp;: un engagement&nbsp;noté, puis retrouvé dans la liste</figcaption>
+      </figure>
+      <div class="feature-list reveal">
+        <details class="fold" name="tenir" open>
+          <summary>Mes engagements<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="fold-body">
+            <p>Chaque engagement pris dans la discussion est noté avec son échéance. Le manager dit où il en est&nbsp;: en cours, en partie, fait.</p>
+            <p class="app-dit">Sur l’accueil de l’app&nbsp;: <q>«&#8239;Les actions que tu t’es fixées&#8239;»</q></p>
+          </div>
+        </details>
+        <details class="fold" name="tenir">
+          <summary>Mon parcours<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="fold-body">
+            <p>Les mises en situation passées et l’humeur des deux dernières semaines. Le parcours reste sur l’appareil du manager.</p>
+            <p class="app-dit">Sur l’accueil de l’app&nbsp;: <q>«&#8239;Tes progrès et ton historique&#8239;»</q></p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust" id="confidentialite" aria-labelledby="confidentialite-titre">
+    <div class="wrap">
+      <div class="trust-head">
+        <h2 id="confidentialite-titre" class="statement">L’entreprise ne&nbsp;lit&nbsp;jamais les&nbsp;conversations de&nbsp;ses&nbsp;managers</h2>
+        <p>Un manager ne prépare un recadrage sincère que s’il sait où vont ses mots.</p>
+      </div>
+      <div class="two reveal">
+        <div>
+          <h3>Ce qui reste au manager</h3>
+          <ul class="list">
+            <li><b>Pockami ne garde aucune copie des messages.</b> Son serveur ne les journalise ni ne les conserve, et par défaut le service d’IA ne s’en sert pas pour entraîner ses modèles.</li>
+            <li><b>Le parcours reste sur le téléphone du manager,</b> et s’efface en un geste.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Ce que Pockami dit de lui-même</h3>
+          <ul class="list">
+            <li><b>C’est une IA, et il le dit.</b> Il ne se fait jamais passer pour un humain.</li>
+            <li><b>Il ne remplace ni un coach, ni un médecin, ni un psychologue.</b></li>
+            <li><b>En cas de détresse, il oriente vers une aide humaine&nbsp;:</b> le 3114, jour et nuit, ou le 15 et le 112 en urgence.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pilot" id="pilote" aria-labelledby="pilote-titre">
+    <div class="wrap">
+      <div class="pilot-head">
+        <h2 id="pilote-titre"><span class="prop">Un pilote de trois mois,</span> <span class="prop">avec trente managers</span></h2>
+        <p>Le pilote est payant. Il sert à juger sur pièces, d’après des critères de réussite fixés avec vous avant de commencer.</p>
+      </div>
+      <ol class="steps reveal">
+        <li><span class="num" aria-hidden="true">01</span><h3>Un premier échange</h3><p>Vous écrivez, on fixe un rendez-vous. Le prix vous est donné à ce moment-là.</p></li>
+        <li><span class="num" aria-hidden="true">02</span><h3>Les critères de réussite</h3><p>Fixés ensemble, avant de commencer.</p></li>
+        <li><span class="num" aria-hidden="true">03</span><h3>Trois mois, trente managers</h3><p>Ils se servent de Pockami pour leurs vrais entretiens.</p></li>
+        <li><span class="num" aria-hidden="true">04</span><h3>Le bilan</h3><p>On reprend les critères ensemble, et vous décidez de la suite.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="install" id="installer" aria-labelledby="installer-titre">
+    <div class="wrap">
+      <div class="install-head reveal">
+        <h2 id="installer-titre"><span class="prop">Sur téléphone professionnel,</span> <span class="prop">sans passer par un&nbsp;store</span></h2>
+        <p>Scannez ce QR&nbsp;code depuis un téléphone pour ouvrir Pockami, puis ajoutez-le à l’écran d’accueil. Une fois ouvert, il fonctionne entièrement en local, sans connexion réseau et sans compte serveur.</p>
+      </div>
+      <div class="install-grid">
+        <div class="install-qr reveal">
+          <div class="qr-sheet">
+            <div class="qr-box" id="qrBox"></div>
+            <noscript><p class="qr-noscript">Activez JavaScript pour afficher le QR&nbsp;code, ou ouvrez le lien ci-dessous directement sur votre téléphone.</p></noscript>
+          </div>
+          <p class="qr-url" id="appUrl">Ouvrir depuis votre navigateur mobile</p>
+          <p class="qr-local" id="qrLocalNote" hidden>Vous consultez cette page en local&nbsp;: remplacez localhost par votre adresse HTTPS pour scanner depuis un téléphone.</p>
+          <div class="qr-actions">
+            <a class="btn-trait" href="../">Ouvrir l’application</a>
+            <button type="button" class="btn-trait" id="copierApp" hidden>Copier le lien</button>
+          </div>
+          <p class="qr-etat" id="copieAppEtat" role="status"></p>
+        </div>
+
+        <div class="install-proc reveal">
+          <ol class="proc-steps">
+            <li>
+              <span class="num" aria-hidden="true">01</span>
+              <h3>Scanner le QR&nbsp;code</h3>
+              <p>Ouvrez l’appareil photo du téléphone professionnel, pointez-le vers le QR&nbsp;code et touchez le lien qui s’affiche.</p>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">02</span>
+              <h3>Ajouter à l’écran d’accueil</h3>
+              <p>Suivez le geste propre à votre appareil ci-dessous&nbsp;: Pockami prend son icône et s’ouvre en plein écran, sans passer par un store.</p>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">03</span>
+              <h3>Utiliser en local sans connexion</h3>
+              <p>Dès cette première ouverture, l’interface, les 20&nbsp;fiches et le moteur de coaching adaptatif tournent sur l’appareil, même en mode avion.</p>
+            </li>
+          </ol>
+
+          <div class="install-folds">
+            <details class="fold" name="appareil" open>
+              <summary>iPhone et iPad (Safari)<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="fold-body">
+                <ol class="proc-list">
+                  <li>Ouvrez le lien dans Safari.</li>
+                  <li>Touchez le bouton Partager (carré avec une flèche vers le haut), puis «&#8239;Sur l’écran d’accueil&#8239;».</li>
+                  <li>Validez «&#8239;Ajouter&#8239;»&nbsp;: l’icône Pockami apparaît sur votre écran.</li>
+                </ol>
+              </div>
+            </details>
+            <details class="fold" name="appareil">
+              <summary>Android (Chrome ou Edge)<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="fold-body">
+                <ol class="proc-list">
+                  <li>Ouvrez le lien dans Chrome ou Edge.</li>
+                  <li>Touchez le menu (trois points en haut à droite), puis «&#8239;Installer l’application&#8239;» ou «&#8239;Ajouter à l’écran d’accueil&#8239;».</li>
+                  <li>Confirmez&nbsp;: l’application reste ensuite disponible hors connexion.</li>
+                </ol>
+              </div>
+            </details>
+            <details class="fold" name="appareil">
+              <summary>Ordinateur (Mac ou PC)<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="fold-body">
+                <p>Sur Mac (Safari)&nbsp;: menu Fichier, puis «&#8239;Ajouter au Dock&#8239;». Sur Mac ou PC (Chrome ou Edge)&nbsp;: icône d’installation dans la barre d’adresse.</p>
+              </div>
+            </details>
+            <details class="fold" name="appareil">
+              <summary>IA embarquée sur téléphone&nbsp;(WebGPU)<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="fold-body">
+                <p>Par défaut, le moteur local léger fonctionne sans téléchargement supplémentaire sur tous les téléphones. Sur un appareil récent compatible WebGPU, le menu de Pockami propose d’activer un modèle embarqué (téléchargement unique en Wi-Fi, puis exécution hors connexion).</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="questions" aria-labelledby="questions-titre">
+    <div class="wrap faq-in">
+      <div class="faq-head">
+        <h2 id="questions-titre">Questions fréquentes</h2>
+        <p>Une autre question&#8239;? <a href="#demander">Posez-la par e-mail</a>.</p>
+      </div>
+      <div class="faq-list reveal">
+        <details class="fold">
+          <summary>Qu’est-ce que Pockami&#8239;?<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="fold-body"><p>Un coach de poche pour vos managers&nbsp;: une IA qui les aide à préparer un entretien délicat, à le répéter face au collaborateur qu’elle joue, puis à tenir ce qu’ils ont décidé. Chacun s’en sert seul, la veille ou juste avant l’entretien. Ses fiches et ses consignes viennent de la pratique d’un coach de managers.</p></div>
+        </details>
+        <details class="fold">
+          <summary>L’entreprise peut-elle lire les conversations&#8239;?<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="fold-body"><p>Non. L’entreprise ne lit jamais les conversations de ses managers. Pockami ne garde aucune copie des messages, et le parcours de chaque manager reste sur son appareil.</p></div>
+        </details>
+        <details class="fold">
+          <summary>Que deviennent les messages&#8239;?<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="fold-body"><p>Par défaut, dans la version installable, les réponses sont préparées en local sur le téléphone, sans connexion et sans envoi extérieur. Si un relais serveur est activé, il ne journalise ni ne conserve les messages, et le parcours reste sur l’appareil, effaçable en un geste.</p></div>
+        </details>
+        <details class="fold">
+          <summary>Faut-il installer quelque chose&#8239;?<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="fold-body"><p>Non, aucun store n’est nécessaire. Pockami s’ouvre dans le navigateur, puis s’ajoute à l’écran d’accueil pour tourner hors connexion. Suivez la <a href="#installer">procédure avec QR&nbsp;code</a>.</p></div>
+        </details>
+        <details class="fold">
+          <summary>Pockami remplace-t-il un coach ou une formation&#8239;?<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="fold-body"><p>Non. Pockami est une IA&nbsp;: il ne remplace ni un coach, ni un médecin, ni un psychologue. Ce n’est pas non plus une formation, et aucune ne l’accompagne. Il donne au manager de quoi s’entraîner seul, au moment où il en a besoin.</p></div>
+        </details>
+        <details class="fold">
+          <summary>Que fait Pockami si un manager va mal&#8239;?<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="fold-body"><p>Il rappelle qu’il est une IA, et il oriente vers une aide humaine&nbsp;: le 3114, jour et nuit, ou le 15 et le 112 en urgence.</p></div>
+        </details>
+        <details class="fold">
+          <summary>Le pilote est-il payant&#8239;?<svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="fold-body"><p>Oui. Il dure trois mois, avec trente managers, et ses critères de réussite sont fixés avec vous avant de commencer. Son prix vous est donné au premier échange.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="ask" id="demander" aria-labelledby="demander-titre">
+    <div class="wrap">
+      <div class="ask-main">
+        <h2 id="demander-titre" class="statement">Demander un pilote</h2>
+        <p>Quelques lignes suffisent&nbsp;: qui vous êtes, combien de managers, à partir de quand. On vous répond pour fixer un premier échange.</p>
+        <a class="btn" id="ecrire" href="mailto:charifi.hassan@gmail.com?subject=Demande%20de%20pilote%20Pockami&amp;body=Bonjour%2C%0D%0A%0D%0ANous%20souhaitons%20%C3%A9tudier%20un%20pilote%20de%20Pockami.%0D%0A%0D%0ANom%20%3A%20%0D%0AFonction%20%3A%20%0D%0AEntreprise%20%3A%20%0D%0ANombre%20de%20managers%20concern%C3%A9s%20%3A%20%0D%0ADate%20de%20d%C3%A9marrage%20souhait%C3%A9e%20%3A%20">Écrire pour demander un pilote</a>
+      </div>
+      <div class="ask-alt">
+        <p>Le bouton ouvre votre messagerie, avec un message à compléter. Vous pouvez aussi écrire à cette adresse&nbsp;:</p>
+        <p class="adresse" id="adresse">charifi.hassan@gmail.com</p>
+        <button type="button" class="btn-trait" id="copier" hidden>Copier l’adresse</button>
+        <p class="copie-etat" id="copieEtat" role="status"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <picture>
+          <source srcset="logo-sombre.svg" media="(prefers-color-scheme: dark)">
+          <img class="logo" src="logo.svg" alt="Pockami" width="124" height="32" loading="lazy">
+        </picture>
+        <p>Le coach de poche des managers.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Pied de page">
+        <ul>
+          <li><a href="#produit">Le produit</a></li>
+          <li><a href="#confidentialite">Confidentialité</a></li>
+          <li><a href="#pilote">Le pilote</a></li>
+          <li><a href="#questions">Questions</a></li>
+        </ul>
+        <ul>
+          <li><a href="#demander">Demander un pilote</a></li>
+          <li><a href="#installer">Installer sur téléphone</a></li>
+          <li><a href="../">Essayer l’application</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="legal">
+      <p><b>Pockami est une IA.</b> Il ne remplace ni un coach, ni un médecin, ni un psychologue.</p>
+      <p>Si ça ne va vraiment pas&nbsp;: <b>3114</b>, jour et nuit, gratuit. Urgence&nbsp;: 15 ou 112.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="qr.js"></script>
+<script>
+  // QR code de l'application et copie du lien : généré en local, aucun appel externe.
+  (function () {
+    var box = document.getElementById('qrBox');
+    var urlEl = document.getElementById('appUrl');
+    var localNote = document.getElementById('qrLocalNote');
+    var btn = document.getElementById('copierApp');
+    var etat = document.getElementById('copieAppEtat');
+    if (!box || !urlEl || !window.PockamiQR) return;
+
+    var appUrl = new URL('../', window.location.href).href;
+    urlEl.textContent = appUrl;
+    box.innerHTML = window.PockamiQR.toSVG(appUrl, {
+      margin: 4,
+      fg: '#1B1F24',
+      bg: '#FFFFFF',
+      label: 'QR code pour ouvrir l’application Pockami sur téléphone'
+    });
+    if (localNote && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+      localNote.hidden = false;
+    }
+
+    if (!btn || !etat) return;
+    function dire(message) { requestAnimationFrame(function () { etat.textContent = message; }); }
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      etat.textContent = '';
+      if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        dire('Copie impossible\u00a0: sélectionnez le lien ci-dessus');
+        return;
+      }
+      navigator.clipboard.writeText(appUrl).then(
+        function () { dire('Lien copié'); },
+        function () { dire('Copie impossible\u00a0: sélectionnez le lien ci-dessus'); }
+      );
+    });
+  })();
+
+  // La répétition avance une réplique à la fois. Sans script, tous les échanges restent lisibles.
+  (function () {
+    var script = document.getElementById('script');
+    var steps = Array.prototype.slice.call(script.querySelectorAll('.step'));
+    var next = document.getElementById('next');
+    var count = document.getElementById('stepCount');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var current = 0;
+    document.documentElement.classList.add('js');
+
+    function show(i) {
+      steps.forEach(function (s, k) { s.hidden = k !== i; });
+      var step = steps[i];
+      count.textContent = step.getAttribute('data-label');
+      next.textContent = i === steps.length - 1 ? 'Revoir depuis le début' : (i === steps.length - 2 ? 'Voir le retour du coach' : 'Réplique suivante');
+      next.classList.toggle('au-bord', step.classList.contains('coach'));
+      if (!still) {
+        step.classList.add('enter');
+        requestAnimationFrame(function () { requestAnimationFrame(function () { step.classList.remove('enter'); }); });
+      }
+    }
+
+    // La scène garde la hauteur de l'échange le plus long : la page ne saute pas à chaque clic.
+    function holdHeight() {
+      script.style.minHeight = '';
+      var tallest = 0;
+      steps.forEach(function (s) {
+        var was = s.hidden; s.hidden = false;
+        tallest = Math.max(tallest, s.offsetHeight);
+        s.hidden = was;
+      });
+      script.style.minHeight = tallest + 'px';
+    }
+    window.addEventListener('resize', holdHeight);
+
+    next.hidden = false;
+    next.addEventListener('click', function () {
+      current = (current + 1) % steps.length;
+      show(current);
+    });
+    show(0);
+    holdHeight();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(holdHeight);
+  })();
+
+  // Les blocs glissent en place à leur première apparition, une seule fois. Mouvement réduit ou
+  // navigateur sans observateur : rien n'est caché. Un bloc atteint ou dépassé (saut d'ancre) se
+  // montre toujours.
+  (function () {
+    var blocs = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calme || !('IntersectionObserver' in window) || !blocs.length) return;
+
+    var enAttente = blocs;
+    var guetteur = new IntersectionObserver(montrer);
+    function montrer() {
+      var bas = window.innerHeight;
+      enAttente = enAttente.filter(function (bloc) {
+        if (bloc.getBoundingClientRect().top >= bas) return true;
+        bloc.classList.add('vu');
+        guetteur.unobserve(bloc);
+        return false;
+      });
+    }
+    document.documentElement.classList.add('js-reveal');
+    montrer();
+    enAttente.forEach(function (bloc) { guetteur.observe(bloc); });
+  })();
+
+  // « Copier l'adresse » : le bouton n'existe qu'avec le script. Sans presse-papiers (page en
+  // http, vieux navigateur, refus), la page le dit et invite à sélectionner l'adresse.
+  (function () {
+    var bouton = document.getElementById('copier');
+    var etat = document.getElementById('copieEtat');
+    var adresse = document.getElementById('adresse').textContent.trim();
+    // À l'image suivante : la zone d'état a été vidée au clic, un lecteur d'écran redit donc le
+    // message même quand il est identique au précédent.
+    function dire(message) { requestAnimationFrame(function () { etat.textContent = message; }); }
+    function reussite() { dire('Adresse copiée'); }
+    function echec() { dire('Copie impossible\u00a0: sélectionnez l’adresse ci-dessus'); }
+
+    bouton.hidden = false;
+    bouton.addEventListener('click', function () {
+      etat.textContent = '';
+      if (!navigator.clipboard || !navigator.clipboard.writeText) { echec(); return; }
+      navigator.clipboard.writeText(adresse).then(reussite, echec);
+    });
+  })();
+</script>
+</body>
+</html>
