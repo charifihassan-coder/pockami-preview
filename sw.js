@@ -1,6 +1,6 @@
 // Garde l'interface et le moteur local disponibles sans connexion. Les appels serveur (/api/)
 // ne sont jamais mis en cache.
-const CACHE = 'pockami-9aab41c504';
+const CACHE = 'pockami-e1ce0d334a';
 const SHELL = [
   './',
   'manifest.webmanifest',

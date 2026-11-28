@@ -1,7 +1,7 @@
 // Hors de claude.ai, l'objet `claude` n'existe pas. Ce fichier le remplace dans la PWA :
 // - Par défaut, Pockami tourne 100 % en local sur l'appareil, sans connexion :
 //     1) passerelle native si empaqueté plus tard (window.__POCKAMI_NATIVE_SAMPLE__) ;
-//     2) IA embarquée navigateur WebGPU (PockamiWebGPU) si le téléphone la supporte et l'a activée ;
+//     2) IA embarquée navigateur WebGPU (PockamiWebGPU) si le téléphone/PC la supporte et l'a activée ;
 //     3) moteur de coaching local adaptatif JS (PockamiLocalCoach), 0 Mo, toujours prêt hors ligne.
 // - Si un serveur configuré (/api/status -> ready: true) est joignable, le manager peut aussi
 //   choisir le relais serveur (/api/sample), avec repli automatique en local si le réseau coupe.
@@ -10,12 +10,14 @@
   if (window.claude) return;
 
   const MODE_KEY = 'pk-engine-mode-v1'; // 'local' (défaut) | 'server'
+  const BANNER_DISMISSED_KEY = 'pk-gpu-bar-dismissed';
   let serverReady = false;
   let lastEngine = 'local-coach';
   let webgpuSupport = null;
   let webgpuBusy = false;
   let webgpuNote = '';
   let panelUpdate = null;
+  let bannerUpdate = null;
 
   function getMode() {
     try {
@@ -28,7 +30,46 @@
 
   function setMode(mode) {
     try { localStorage.setItem(MODE_KEY, mode === 'server' ? 'server' : 'local'); } catch (e) {}
+    updateUI();
+  }
+
+  function updateUI() {
     if (panelUpdate) panelUpdate();
+    if (bannerUpdate) bannerUpdate();
+  }
+
+  function isBannerDismissed() {
+    try { return sessionStorage.getItem(BANNER_DISMISSED_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  function dismissBanner() {
+    try { sessionStorage.setItem(BANNER_DISMISSED_KEY, '1'); } catch (e) {}
+    updateUI();
+  }
+
+  async function activateWebGPU() {
+    const gpu = window.PockamiWebGPU;
+    if (!gpu || webgpuBusy) return;
+    webgpuBusy = true;
+    webgpuNote = 'Préparation du modèle…';
+    updateUI();
+    try {
+      await gpu.load((p) => {
+        webgpuNote = typeof p.progress === 'number'
+          ? `Téléchargement du modèle : ${p.progress} %`
+          : 'Préparation du modèle…';
+        updateUI();
+      });
+      setMode('local');
+      webgpuNote = '';
+    } catch (err) {
+      webgpuNote = (err && err.code === 'offline_download')
+        ? 'Connecte-toi en Wi-Fi une première fois pour télécharger le modèle. Le mode local répond déjà.'
+        : 'IA embarquée indisponible sur cet appareil ; le mode local léger reste actif.';
+    } finally {
+      webgpuBusy = false;
+      updateUI();
+    }
   }
 
   async function callServer(prompt, opts) {
@@ -65,7 +106,7 @@
         const res = await gpu.generate(prompt, opts);
         if (res && res.text) {
           lastEngine = 'webgpu';
-          if (panelUpdate) panelUpdate();
+          updateUI();
           return res;
         }
       } catch (e) {
@@ -85,7 +126,6 @@
   }
 
   async function sample(prompt, opts) {
-    // 1. Passerelle native éventuelle (empaquetage mobile ultérieur)
     if (typeof window.__POCKAMI_NATIVE_SAMPLE__ === 'function') {
       try {
         const res = await window.__POCKAMI_NATIVE_SAMPLE__(prompt, opts);
@@ -96,7 +136,6 @@
       } catch (e) {}
     }
 
-    // 2. Mode serveur explicitement choisi et réseau présent : tente /api/sample puis repli local
     if (getMode() === 'server' && navigator.onLine !== false) {
       try {
         const res = await callServer(prompt, opts);
@@ -104,14 +143,11 @@
         return res;
       } catch (err) {
         if (err && err.code === 'rate_limited') throw err;
-        // Serveur injoignable ou sans clé : le moteur local prend le relais sans bloquer le manager.
       }
     }
 
-    // 3. Mode 100 % local sur l'appareil (WebGPU si prêt, sinon moteur local adaptatif JS)
     return callLocal(prompt, opts);
   }
-  // Indique à app/index.html que sample() fonctionne hors connexion sans erreur réseau.
   sample.offline = true;
 
   const downloads = {
@@ -139,7 +175,6 @@
     get serverReady() { return serverReady; },
   };
 
-  // ---- Panneau discret « Mode hors connexion » dans le tiroir #drawer (PWA uniquement) ----
   function injectStyles() {
     if (document.getElementById('pk-offline-css')) return;
     const st = document.createElement('style');
@@ -156,6 +191,61 @@
       '.pk-offline-modes button{flex:1;min-width:108px;}',
     ].join('\n');
     document.head.appendChild(st);
+  }
+
+  // Bandeau discret au-dessus de la saisie sur les appareils compatibles WebGPU :
+  // permet d'activer la vraie IA embarquée en un geste sans la chercher dans le menu.
+  function mountChatBanner() {
+    const form = document.getElementById('f');
+    if (!form || document.getElementById('pkGpuBar')) return;
+
+    const bar = document.createElement('div');
+    bar.id = 'pkGpuBar';
+    bar.className = 'rp-bar pk-gpu-bar';
+    bar.hidden = true;
+
+    const label = document.createElement('span');
+    label.className = 'rp-bar-label';
+    bar.appendChild(label);
+
+    const goBtn = document.createElement('button');
+    goBtn.type = 'button';
+    goBtn.className = 'rp-bar-end';
+    goBtn.addEventListener('click', activateWebGPU);
+    bar.appendChild(goBtn);
+
+    const laterBtn = document.createElement('button');
+    laterBtn.type = 'button';
+    laterBtn.className = 'rp-bar-quit';
+    laterBtn.textContent = 'Plus tard';
+    laterBtn.addEventListener('click', dismissBanner);
+    bar.appendChild(laterBtn);
+
+    form.parentNode.insertBefore(bar, form);
+
+    function renderBanner() {
+      const gpu = window.PockamiWebGPU;
+      const supported = !!(webgpuSupport && webgpuSupport.supported);
+      const ready = !!(gpu && gpu.isReady());
+      const show = supported && !ready && getMode() === 'local' && (!isBannerDismissed() || webgpuBusy);
+      bar.hidden = !show;
+      if (!show) return;
+
+      if (webgpuBusy) {
+        label.textContent = webgpuNote || 'Préparation de l\'IA embarquée…';
+        goBtn.hidden = true;
+        laterBtn.hidden = true;
+      } else {
+        label.textContent = 'Mode local léger actif · Pour des réponses plus fluides, active l\'IA sur cet appareil.';
+        goBtn.hidden = false;
+        goBtn.textContent = `Activer (${webgpuSupport.sizeLabel})`;
+        laterBtn.hidden = false;
+      }
+      if (typeof window.syncLayers === 'function') window.syncLayers();
+    }
+
+    bannerUpdate = renderBanner;
+    renderBanner();
   }
 
   function mountDrawerPanel() {
@@ -196,6 +286,7 @@
     gpuBtn.type = 'button';
     gpuBtn.className = 'pk-offline-btn';
     gpuBtn.hidden = true;
+    gpuBtn.addEventListener('click', activateWebGPU);
     box.appendChild(gpuBtn);
 
     const clearBtn = document.createElement('button');
@@ -234,7 +325,7 @@
       } else if (gpuEnabled) {
         status.textContent = 'IA embarquée en cours de préparation ; mode local actif en attendant.';
       } else {
-        status.textContent = 'Réponses sur cet appareil, sans connexion.';
+        status.textContent = 'Réponses en mode guidé sur cet appareil, sans connexion.';
       }
 
       if (webgpuSupport && webgpuSupport.supported) {
@@ -253,7 +344,7 @@
         clearBtn.hidden = !gpuEnabled || webgpuBusy;
         note.textContent = webgpuNote || (gpuEnabled
           ? 'Modèle gardé sur l\'appareil : tourne hors connexion sans rien envoyer.'
-          : 'Optionnel : téléchargement unique en Wi-Fi, puis fonctionne hors connexion.');
+          : 'Recommandé pour des réponses plus naturelles : téléchargement unique en Wi-Fi, puis hors connexion.');
       } else {
         gpuBtn.hidden = true;
         clearBtn.hidden = true;
@@ -261,41 +352,17 @@
       }
     }
 
-    gpuBtn.addEventListener('click', async () => {
-      const gpu = window.PockamiWebGPU;
-      if (!gpu || webgpuBusy) return;
-      webgpuBusy = true;
-      webgpuNote = 'Préparation du modèle…';
-      render();
-      try {
-        await gpu.load((p) => {
-          webgpuNote = typeof p.progress === 'number'
-            ? `Téléchargement du modèle : ${p.progress} %`
-            : 'Préparation du modèle…';
-          render();
-        });
-        setMode('local');
-        webgpuNote = '';
-      } catch (err) {
-        webgpuNote = (err && err.code === 'offline_download')
-          ? 'Connecte-toi en Wi-Fi une première fois pour télécharger le modèle. Le mode local répond déjà.'
-          : 'IA embarquée indisponible sur cet appareil ; le mode local léger reste actif.';
-      } finally {
-        webgpuBusy = false;
-        render();
-      }
-    });
-
     clearBtn.addEventListener('click', async () => {
       const gpu = window.PockamiWebGPU;
       if (!gpu || webgpuBusy) return;
       webgpuBusy = true;
       webgpuNote = 'Suppression du modèle…';
-      render();
+      updateUI();
       await gpu.clearCache();
+      webgpuSupport = await gpu.checkSupport();
       webgpuBusy = false;
       webgpuNote = 'Modèle supprimé. Le mode local léger reste actif.';
-      render();
+      updateUI();
     });
 
     panelUpdate = render;
@@ -304,43 +371,41 @@
 
   async function initRuntime() {
     mountDrawerPanel();
+    mountChatBanner();
 
-    // Détection silencieuse des capacités WebGPU (aucun téléchargement).
     const gpu = window.PockamiWebGPU;
     if (gpu && typeof gpu.checkSupport === 'function') {
       webgpuSupport = await gpu.checkSupport();
-      if (panelUpdate) panelUpdate();
-      // Si le manager avait déjà téléchargé le modèle, recharge depuis le cache local (marche hors ligne).
+      updateUI();
       if (webgpuSupport.supported && gpu.isEnabled()) {
         webgpuBusy = true;
         webgpuNote = 'Chargement du modèle local…';
-        if (panelUpdate) panelUpdate();
+        updateUI();
         gpu.load().then(() => {
           webgpuBusy = false;
           webgpuNote = '';
-          if (panelUpdate) panelUpdate();
+          updateUI();
         }).catch(() => {
           webgpuBusy = false;
           webgpuNote = '';
-          if (panelUpdate) panelUpdate();
+          updateUI();
         });
       }
     }
 
-    // Détection discrète d'un serveur IA configuré à la même origine (uniquement si en ligne).
     if (navigator.onLine !== false) {
       try {
         const res = await fetch('api/status', { cache: 'no-store' });
         if (res.ok) {
           const info = await res.json();
           serverReady = !!(info && info.ready);
-          if (panelUpdate) panelUpdate();
+          updateUI();
         }
       } catch (e) {}
     }
 
-    window.addEventListener('online', () => { if (panelUpdate) panelUpdate(); });
-    window.addEventListener('offline', () => { if (panelUpdate) panelUpdate(); });
+    window.addEventListener('online', updateUI);
+    window.addEventListener('offline', updateUI);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initRuntime);
